@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lernen mit Medien</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%}
+/* VOICE everyday: Elterninfo, freundlich und klar
+   IDEA der Startbildschirm des Schul-iPads: vier Werkzeuge als App-Kacheln, jede führt zu ihrem Abschnitt
+   PICTURE gezeichnetes iPad mit Stift, auf dem Bildschirm vier Kacheln Teams, OneNote, Outlook, OneDrive
+   COLOUR weiß, Tinte #0b0b10, Signalgrün #00a862 als Band, Nebel #eafaf2, Akzent Blau #2f6fde
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT Laptop: grünes Band, Titel und Kurzfassung links, iPad rechts; Telefon: Titel, iPad, Kurzfassung */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b120e);--ink:light-dark(#0b0b10,#eef3f0);--mute:light-dark(#4a5250,#a9b5af);--green:#00a862;--greenInk:light-dark(#006b3f,#4fd396);--mist:light-dark(#eafaf2,#10231a);--line:light-dark(#d5e3dc,#25372e);--card:light-dark(#ffffff,#121c17);--blue:light-dark(#2f6fde,#7fa8f0);--hero:light-dark(#00a862,#07130d);--heroInk:light-dark(#ffffff,#eafaf2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:var(--greenInk)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--hero);color:var(--heroInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+nav.site{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;padding-bottom:22px}
+nav.site .logo{height:52px;width:auto;margin-right:auto}
+footer .logo{height:46px;width:auto;display:block;margin-bottom:8px}
+:root[data-theme=dark] footer .logo{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer .logo{filter:invert(1)}}
+nav.site a{color:var(--heroInk);text-decoration:none;opacity:.85;padding:6px 0}
+nav.site a[aria-current]{opacity:1;border-bottom:2px solid currentColor}
+.hero{display:grid;gap:28px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,56px);margin-bottom:14px}
+.lead{font-size:18px;max-width:34em;margin:0 0 20px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{display:flex;gap:12px;align-items:baseline;font-size:16px}
+.facts li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--heroInk);transform:translateY(-1px)}
+.pad svg{width:100%;height:auto;display:block}
+.pad a{cursor:pointer}
+.pad a:hover rect.tile,.pad a:focus rect.tile{filter:brightness(1.08)}
+.hint{font-size:14px;opacity:.85;margin:8px 0 0;text-align:center}
+.tools{display:grid;gap:18px}
+@media(min-width:760px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;scroll-margin-top:16px;display:flex;flex-direction:column}
+.tool header{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.ico{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+.ico svg{width:28px;height:28px}
+.tool h2{font-size:26px}
+.tool .sum{font-weight:600;margin:0 0 8px}
+.tool ul{margin:0 0 12px;padding-left:20px}
+.tool li{margin:4px 0}
+details{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--greenInk);min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0 10px}
+.note{background:var(--mist);border-radius:12px;padding:12px 14px;margin:8px 0}
+.sec h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
+.sec .intro{color:var(--mute);margin:0 0 22px;max-width:40em}
+.more{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.more div{background:var(--mist);border-radius:14px;padding:18px}
+.more h3{font-size:19px;margin-bottom:6px}
+.more p{margin:0;font-size:15px}
+.next{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.next a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.next a:hover{border-color:var(--green)}
+.next b{display:block;font-family:"Space Grotesk";font-size:20px;margin-bottom:4px}
+.next span{color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{margin:4px 0}
+</style>
+
+<div class="top band">
+  <div class="wrap">
+    <nav class="site" aria-label="Themen">
+      <img class="logo" src="img/logo-weiss.png" alt="Friedrich-Bährens-Gymnasium">
+      <a href="index.html">Start</a>
+      <a href="klasse-5.html">Klasse 5</a>
+      <a href="lernen-mit-medien.html" aria-current="page">Lernen</a>
+      <a href="leben-mit-medien.html">Schutz</a>
+      <a href="das-ipad.html">Das iPad</a>
+      <a href="eltern-fragen.html">Fragen</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Lernen mit Medien</h1>
+        <p class="lead">Was Ihr Kind am FBG mit dem iPad macht: vier Werkzeuge aus Microsoft 365, die im Schulalltag ständig vorkommen.</p>
+        <ul class="facts">
+          <li>Ein eigenes Schulkonto mit Office auf bis zu 5 Geräten, kostenlos bis zum Ende der Schulzeit</li>
+          <li>Ein Team pro Fach: Aufgaben, Material und Vertretungsaufgaben an einem Ort</li>
+          <li>OneNote als digitales Heft, Papierhefte bleiben trotzdem</li>
+          <li>Schulpost kommt per Outlook: bitte richten Sie das Postfach Ihres Kindes auch bei sich ein</li>
+          <li>1 TB Cloudspeicher: nichts geht verloren, gemeinsames Arbeiten auch von zu Hause</li>
+        </ul>
+      </div>
+      <div class="pad">
+        <svg viewBox="0 0 600 430" role="img" aria-label="iPad mit vier Kacheln: Teams, OneNote, Outlook, OneDrive">
+          <ellipse cx="290" cy="412" rx="250" ry="12" fill="#000" opacity=".18"/>
+          <rect x="20" y="20" width="540" height="380" rx="34" fill="#16181d"/>
+          <rect x="24" y="24" width="532" height="372" rx="31" fill="none" stroke="#3a3e46" stroke-width="2"/>
+          <rect x="46" y="46" width="488" height="328" rx="12" fill="#f4f7f5"/>
+          <circle cx="290" cy="33" r="4" fill="#2b2f36"/>
+          <text x="66" y="76" font-family="Inter,sans-serif" font-size="15" fill="#4a5250">Mo 8:00</text>
+          <text x="514" y="76" font-family="Inter,sans-serif" font-size="15" fill="#4a5250" text-anchor="end">FBG</text>
+          <g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="24" fill="#fff">
+            <a href="#teams" aria-label="Zu Teams">
+              <rect class="tile" x="70" y="94" width="210" height="122" rx="18" fill="#5b5fc7"/>
+              <g transform="translate(92 112)" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M2 4h40v26H18l-10 9v-9H2z"/><path d="M48 14h12v22h-6v8l-9-8H30"/></g>
+              <text x="92" y="196">Teams</text>
+            </a>
+            <a href="#onenote" aria-label="Zu OneNote">
+              <rect class="tile" x="300" y="94" width="210" height="122" rx="18" fill="#7b3fb0"/>
+              <g transform="translate(322 108)" fill="none" stroke="#fff" stroke-width="4"><rect x="2" y="2" width="38" height="46" rx="4"/><path d="M12 2v46M18 16h14M18 26h14"/></g>
+              <text x="322" y="196">OneNote</text>
+            </a>
+            <a href="#outlook" aria-label="Zu Outlook">
+              <rect class="tile" x="70" y="232" width="210" height="122" rx="18" fill="#2f6fde"/>
+              <g transform="translate(92 250)" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><rect x="2" y="2" width="50" height="36" rx="4"/><path d="M4 6l23 18L50 6"/></g>
+              <text x="92" y="334">Outlook</text>
+            </a>
+            <a href="#onedrive" aria-label="Zu OneDrive">
+              <rect class="tile" x="300" y="232" width="210" height="122" rx="18" fill="#00a862"/>
+              <g transform="translate(322 252)" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M14 34h38a10 10 0 0 0 0-20 16 16 0 0 0-30-4 12 12 0 0 0-8 24z"/></g>
+              <text x="322" y="334">OneDrive</text>
+            </a>
+          </g>
+          <g transform="rotate(-62 560 300)">
+            <rect x="500" y="292" width="170" height="14" rx="7" fill="#f1f1ee"/>
+            <rect x="500" y="292" width="170" height="5" rx="2.5" fill="#fff"/>
+            <path d="M500 292l-20 7 20 7z" fill="#d8d8d3"/>
+          </g>
+        </svg>
+        <p class="hint">Tippen Sie auf eine Kachel für mehr Infos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="band sec">
+    <div class="wrap">
+      <h2>Die vier Werkzeuge</h2>
+      <p class="intro">Das Wichtigste steht vorne. Unter „Mehr dazu“ finden Sie die Einzelheiten.</p>
+      <div class="tools">
+        <article class="tool" id="teams">
+          <header><span class="ico" style="background:#5b5fc7"><svg viewBox="0 0 64 48" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M2 4h40v26H18l-10 9v-9H2z"/><path d="M48 14h12v22h-6v8l-9-8H30"/></svg></span><h2>Teams</h2></header>
+          <p class="sum">Der digitale Klassenraum für jedes Fach.</p>
+          <ul>
+            <li>Ein Team pro Fach und Jahrgang: bei zehn Fächern sind es zehn Teams.</li>
+            <li>Die Lehrkräfte teilen hier Aufgaben, Material und Hinweise.</li>
+            <li>Fällt eine Stunde aus, liegt hier das Vertretungsmaterial.</li>
+          </ul>
+          <details><summary>Mehr dazu</summary>
+            <p>In Vertretungsstunden arbeitet Ihr Kind selbstständig mit dem bereitgestellten Material. Die Ergebnisse reicht es meist digital über Teams bei der Fachlehrkraft ein. So geht keine Unterrichtszeit verloren, und die Lehrkraft sieht, was erarbeitet wurde.</p>
+          </details>
+        </article>
+        <article class="tool" id="onenote">
+          <header><span class="ico" style="background:#7b3fb0"><svg viewBox="0 0 44 50" fill="none" stroke="#fff" stroke-width="4.5"><rect x="2" y="2" width="38" height="46" rx="4"/><path d="M12 2v46M18 16h14M18 26h14"/></svg></span><h2>OneNote</h2></header>
+          <p class="sum">Das digitale Heft, Seite für Seite wie im Fach.</p>
+          <ul>
+            <li>Zu jedem Team gehört ein Kursheft.</li>
+            <li>Im Bereich der Lehrkraft steht meist das Tafelbild der Stunde.</li>
+            <li>Im eigenen Bereich schreibt Ihr Kind wie in einem Heft.</li>
+          </ul>
+          <details><summary>Mehr dazu</summary>
+            <p>Die Lehrkraft kann Arbeitsblätter für eine Unterrichtseinheit direkt in die Hefte der Klasse verteilen. Sie kann die Seiten jederzeit ansehen und kommentieren, ohne Hefte einzusammeln. Das Tafelbild bleibt nachlesbar, auch nach einer Krankheit.</p>
+            <p class="note"><b>Gut zu wissen:</b> In Klasse 5 gibt es in jedem Fach zunächst weiterhin ein Papierheft. OneNote kommt Schritt für Schritt dazu.</p>
+          </details>
+        </article>
+        <article class="tool" id="outlook">
+          <header><span class="ico" style="background:#2f6fde"><svg viewBox="0 0 54 40" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"><rect x="2" y="2" width="50" height="36" rx="4"/><path d="M4 6l23 18L50 6"/></svg></span><h2>Outlook</h2></header>
+          <p class="sum">Die Schulpost: hier kommen alle Infos an.</p>
+          <ul>
+            <li>Jede Klasse hat einen Mailverteiler.</li>
+            <li>Klassen- und Fachlehrkräfte informieren darüber.</li>
+            <li>Auch die Schulleitung schreibt regelmäßig per Mail.</li>
+          </ul>
+          <p class="note"><b>Unsere Bitte:</b> Richten Sie das Schulpostfach Ihres Kindes auch auf Ihrem eigenen Gerät ein, zum Beispiel als zweites Konto in der Outlook-App.</p>
+          <details><summary>Mehr dazu</summary>
+            <p>Eine Weiterleitung an Ihre private Mailadresse ist möglich, aber nicht unsere Empfehlung. Volle Postfächer oder Sperren privater Mail-Anbieter führen immer wieder dazu, dass Nachrichten nicht ankommen. Darauf hat die Schule keinen Einfluss.</p>
+          </details>
+        </article>
+        <article class="tool" id="onedrive">
+          <header><span class="ico" style="background:#00a862"><svg viewBox="0 0 66 40" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"><path d="M14 36h38a10 10 0 0 0 0-20 16 16 0 0 0-30-4 12 12 0 0 0-8 24z"/></svg></span><h2>OneDrive</h2></header>
+          <p class="sum">1 TB Speicher in der Cloud, damit nichts verloren geht.</p>
+          <ul>
+            <li>Hefte, Texte und Präsentationen liegen sicher in der Cloud.</li>
+            <li>Neues iPad? Anmelden und direkt weiterarbeiten.</li>
+            <li>Mehrere Kinder arbeiten gleichzeitig an einem Dokument.</li>
+          </ul>
+          <details><summary>Mehr dazu</summary>
+            <p>Weil alles in der Cloud liegt, können Schülerinnen und Schüler zum Beispiel gemeinsam eine Präsentation zu einem Thema erstellen. Das klappt auch von zu Hause, ohne Treffen und ohne Dateien hin- und herzuschicken.</p>
+            <p>Das Schulkonto mit Word, PowerPoint, Excel, OneNote, Teams und Outlook gilt für bis zu fünf Geräte, also auch für einen PC oder Mac zu Hause, und kostet Sie nichts extra.</p>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" style="padding-top:0">
+    <div class="wrap">
+      <h2>Und außerdem im Unterricht</h2>
+      <p class="intro">Was Ihr Kind sonst noch im Schulalltag erlebt.</p>
+      <div class="more">
+        <div><h3>Digitale Schulbücher</h3><p>Ab Klasse 6 in Deutsch, Englisch und Mathe. Der Ranzen wird leichter.</p></div>
+        <div><h3>Jeder Raum ist ausgestattet</h3><p>Beamer, Apple TV und Lautsprecher. Präsentieren kabellos vom iPad. Die Tafel bleibt.</p></div>
+        <div><h3>Lernen, das man sieht</h3><p>GeoGebra in Mathe, Hörtexte in den Sprachen, Simulationen und digitale Experimente.</p></div>
+        <div><h3>Sicher in Prüfungen</h3><p>Ab Klasse 7 eine Taschenrechner-App, ab Klasse 10 die CAS-App von TI. Mit sicherem Prüfungsmodus bis zum Abitur.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" style="background:var(--mist)">
+    <div class="wrap">
+      <h2>Weiterlesen</h2>
+      <p class="intro">Die anderen Themen am Infostand.</p>
+      <div class="next">
+        <a href="klasse-5.html"><b>Der Start in Klasse 5</b><span>Elternabend, Einführungstag, erste Wochen</span></a>
+        <a href="leben-mit-medien.html"><b>Leben mit Medien</b><span>Schutz, Datenschutz und was die Schule nicht sieht</span></a>
+        <a href="das-ipad.html"><b>Das iPad</b><span>Kosten, Kauf, Versicherung und Hilfe</span></a>
+        <a href="eltern-fragen.html"><b>Eltern fragen</b><span>Die häufigsten Fragen, kurz beantwortet</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Friedrich-Bährens-Gymnasium">
+    <p><b>Friedrich-Bährens-Gymnasium Schwerte</b> · <a href="https://www.fbg.schwerte.de">www.fbg.schwerte.de</a></p>
+    <p>Vorschau, Stand 30. November 2026. Impressum und Datenschutz folgen.</p>
+  </div>
+</footer>
+
+</html>

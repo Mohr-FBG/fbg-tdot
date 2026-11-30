@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FBG digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%}
+/* VOICE everyday: Elterninfo, freundlich und klar
+   IDEA der Weg mit dem iPad als Linie mit Haltestellen, von Klasse 5 bis zum Abitur
+   PICTURE Zeitstrahl über die volle Breite im grünen Band, fünf Stationen mit Symbol
+   COLOUR weiß, Tinte #0b0b10, Signalgrün #00a862 als Band, Nebel #eafaf2
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT Titel und Kernsätze oben, Zeitstrahl darunter voll breit; darunter Themenkacheln; Telefon: alles untereinander, Zeitstrahl senkrecht */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b120e);--ink:light-dark(#0b0b10,#eef3f0);--mute:light-dark(#4a5250,#a9b5af);--green:#00a862;--greenInk:light-dark(#006b3f,#4fd396);--mist:light-dark(#eafaf2,#10231a);--line:light-dark(#d5e3dc,#25372e);--card:light-dark(#ffffff,#121c17);--hero:light-dark(#00a862,#07130d);--heroInk:light-dark(#ffffff,#eafaf2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:var(--greenInk)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--hero);color:var(--heroInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+nav.site{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;padding-bottom:22px}
+nav.site .logo{height:52px;width:auto;margin-right:auto}
+nav.site a{color:var(--heroInk);text-decoration:none;opacity:.85;padding:6px 0}
+nav.site a[aria-current]{opacity:1;border-bottom:2px solid currentColor}
+.intro{display:grid;gap:18px 48px;align-items:end;margin-bottom:36px}
+@media(min-width:860px){.intro{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.intro h1{font-size:clamp(38px,5.6vw,60px)}
+.intro p{font-size:18px;margin:0}
+.route{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.route li{position:relative;display:grid;align-content:start;grid-template-columns:64px minmax(0,1fr);gap:14px;padding-bottom:22px}
+.route li::before{content:"";position:absolute;left:31px;top:56px;bottom:-4px;width:3px;background:color-mix(in srgb,var(--heroInk) 45%,transparent)}
+.route li:last-child::before{background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--heroInk) 60%,transparent) 0 8px,transparent 8px 15px);bottom:-18px;-webkit-mask:linear-gradient(to bottom,#000 55%,transparent);mask:linear-gradient(to bottom,#000 55%,transparent)}
+.stop{width:64px;height:64px;border-radius:50%;background:var(--heroInk);display:grid;place-items:center;position:relative;z-index:1}
+.stop svg{width:32px;height:32px;stroke:var(--hero);fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.when{font-size:14px;opacity:.85;display:block;margin-top:4px}
+.route h3{font-size:20px;margin:2px 0 2px}
+.route p{margin:0;font-size:15px;opacity:.92}
+@media(min-width:860px){.route{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.route li{grid-template-columns:none;padding-bottom:0}.route li::before{left:64px;right:-18px;top:31px;bottom:auto;width:auto;height:3px}.route li:last-child::before{right:-3vw;bottom:auto;background:repeating-linear-gradient(to right,color-mix(in srgb,var(--heroInk) 60%,transparent) 0 10px,transparent 10px 18px);-webkit-mask:linear-gradient(to right,#000 60%,transparent);mask:linear-gradient(to right,#000 60%,transparent)}}
+.since{margin-top:30px;font-size:15px;opacity:.9}
+.sec h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
+.sec .lead{color:var(--mute);margin:0 0 22px;max-width:40em}
+.topics{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic:first-child{grid-column:1/-1}}
+@media(min-width:1000px){.topics{grid-template-columns:repeat(6,minmax(0,1fr))}.topic:first-child,.topic:nth-child(2){grid-column:span 3}.topic{grid-column:span 2}}
+.topic{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .15s}
+.topic:hover,.topic:focus{border-color:var(--green)}
+.topic .ico{width:52px;height:52px;border-radius:14px;background:var(--mist);display:grid;place-items:center}
+.topic .ico svg{width:28px;height:28px;stroke:var(--greenInk);fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.topic h3{font-size:21px;margin-bottom:4px}
+.topic p{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.topic span{font-weight:600;color:var(--greenInk);font-size:15px}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.fact{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.fact b{display:block;font-family:"Space Grotesk";font-size:30px;letter-spacing:-.02em;color:var(--greenInk);white-space:nowrap}
+.fact p{margin:4px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .logo{height:46px;width:auto;display:block;margin-bottom:8px}
+:root[data-theme=dark] footer .logo{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer .logo{filter:invert(1)}}
+footer p{margin:4px 0}
+</style>
+
+<div class="top band">
+  <div class="wrap">
+    <nav class="site" aria-label="Themen">
+      <img class="logo" src="img/logo-weiss.png" alt="Friedrich-Bährens-Gymnasium">
+      <a href="index.html" aria-current="page">Start</a>
+      <a href="klasse-5.html">Klasse 5</a>
+      <a href="lernen-mit-medien.html">Lernen</a>
+      <a href="leben-mit-medien.html">Schutz</a>
+      <a href="das-ipad.html">Das iPad</a>
+      <a href="eltern-fragen.html">Fragen</a>
+    </nav>
+    <div class="intro">
+      <h1>Lernen mit dem iPad am FBG</h1>
+      <p>Seit 2021 lernt jeder Jahrgang ab Klasse 5 mit eigenem iPad, heute alle bis zum Abitur. Heft, Stift und Tafel bleiben trotzdem. Hier finden Sie alles, was Eltern wissen möchten.</p>
+    </div>
+    <ol class="route" aria-label="Der Weg mit dem iPad">
+      <li>
+        <span class="stop"><svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3"/><path d="M3 26c0-5 4-8 8-8s8 3 8 8M18 25c0-4 2-7 5-7s6 3 6 7"/></svg></span>
+        <div><span class="when">Klasse 5, 1. Halbjahr</span><h3>Elternabend</h3><p>Alle Infos zum Kauf und zum Unterricht mit dem iPad.</p></div>
+      </li>
+      <li>
+        <span class="stop"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="3"/><path d="M14 24h4"/><path d="M11 13l3 3 6-6"/></svg></span>
+        <div><span class="when">Klasse 5, 2. Halbjahr</span><h3>Einführungstag</h3><p>iPad einrichten, Teams und OneNote kennenlernen.</p></div>
+      </li>
+      <li>
+        <span class="stop"><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 6-7"/></svg></span>
+        <div><span class="when">Klasse 5 und 6</span><h3>Medienerziehung</h3><p>Cybermobbing, soziale Netzwerke, Datenschutz.</p></div>
+      </li>
+      <li>
+        <span class="stop"><svg viewBox="0 0 32 32"><path d="M4 7c4-2 8-2 12 1v19c-4-3-8-3-12-1zM28 7c-4-2-8-2-12 1v19c4-3 8-3 12-1z"/></svg></span>
+        <div><span class="when">ab Klasse 6</span><h3>Digitale Schulbücher</h3><p>In Deutsch, Englisch und Mathe.</p></div>
+      </li>
+      <li>
+        <span class="stop"><svg viewBox="0 0 32 32"><path d="M4 12l12-6 12 6-12 6z"/><path d="M9 15v6c4 3 10 3 14 0v-6M28 12v8"/></svg></span>
+        <div><span class="when">ab Klasse 7</span><h3>Taschenrechner auf dem iPad</h3><p>Ab Klasse 10 die CAS-App von TI, im sicheren Prüfungsmodus bis zum Abitur.</p></div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<main>
+  <section class="band sec">
+    <div class="wrap">
+      <h2>Was möchten Sie wissen?</h2>
+      <p class="lead">Jedes Thema hat eine eigene Seite. Am Infostand führt Sie der QR-Code am Plakat direkt dorthin.</p>
+      <div class="topics">
+        <a class="topic" href="klasse-5.html">
+          <span class="ico"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3v6M22 3v6M10 18h4M18 18h4M10 23h4"/></svg></span>
+          <div><h3>Der Start in Klasse 5</h3><p>Elternabend, Bestellung, Einführungstag und die ersten Wochen.</p><span>Zum Ablauf</span></div>
+        </a>
+        <a class="topic" href="lernen-mit-medien.html">
+          <span class="ico"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="26" rx="3"/><path d="M11 4v26M15 11h8M15 17h8"/></svg></span>
+          <div><h3>Lernen mit Medien</h3><p>Teams, OneNote, Outlook und OneDrive im Schulalltag.</p><span>Zu den Werkzeugen</span></div>
+        </a>
+        <a class="topic" href="leben-mit-medien.html">
+          <span class="ico"><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 6-7"/></svg></span>
+          <div><h3>Leben mit Medien</h3><p>Schutz, Jugendschutzfilter und was die Schule nicht sieht.</p><span>Zu Schutz und Datenschutz</span></div>
+        </a>
+        <a class="topic" href="das-ipad.html">
+          <span class="ico"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M14 25h4"/></svg></span>
+          <div><h3>Das iPad</h3><p>Kosten, Kauf, Versicherung, Leihgerät und Unterstützung.</p><span>Zu Kosten und Kauf</span></div>
+        </a>
+        <a class="topic" href="eltern-fragen.html">
+          <span class="ico"><svg viewBox="0 0 32 32"><path d="M4 6h24v16H14l-7 6v-6H4z"/><path d="M13 11a3 3 0 1 1 4 3c-1 .5-1 1-1 2M16 19v.5"/></svg></span>
+          <div><h3>Eltern fragen</h3><p>Die häufigsten Fragen, kurz beantwortet.</p><span>Zu den Fragen</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" style="background:var(--mist)">
+    <div class="wrap">
+      <h2>Auf einen Blick</h2>
+      <p class="lead">Die wichtigsten Zahlen, Stand November 2026.</p>
+      <div class="facts">
+        <div class="fact"><b>ab 653 €</b><p>iPad mit Tastaturhülle, Stift und Verwaltungslizenz. Der Förderverein hilft, wenn das Geld knapp ist.</p></div>
+        <div class="fact"><b>2. Halbjahr</b><p>In Klasse 5 starten alle gemeinsam mit einem Einführungstag.</p></div>
+        <div class="fact"><b>1 Team</b><p>pro Fach mit Material, Aufgaben und Vertretungsaufgaben.</p></div>
+        <div class="fact"><b>1 TB</b><p>Cloudspeicher pro Kind. Office auf bis zu 5 Geräten, kostenlos.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Friedrich-Bährens-Gymnasium">
+    <p><b>Friedrich-Bährens-Gymnasium Schwerte</b> · <a href="https://www.fbg.schwerte.de">www.fbg.schwerte.de</a></p>
+    <p>Vorschau, Stand 30. November 2026. Impressum und Datenschutz folgen.</p>
+  </div>
+</footer>
+
+</html>

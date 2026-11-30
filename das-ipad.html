@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Das iPad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%}
+/* Elterninfo Kosten: grünes Band mit vier Preiskarten, darunter Karten zu Gründen, Kauf und Hilfe; Space Grotesk + Inter */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b120e);--ink:light-dark(#0b0b10,#eef3f0);--mute:light-dark(#4a5250,#a9b5af);--green:#00a862;--greenInk:light-dark(#006b3f,#4fd396);--mist:light-dark(#eafaf2,#10231a);--line:light-dark(#d5e3dc,#25372e);--card:light-dark(#ffffff,#121c17);--hero:light-dark(#00a862,#07130d);--heroInk:light-dark(#ffffff,#eafaf2);--paper:light-dark(#ffd95e,#e8c24a);--paperInk:light-dark(#5c4a00,#f0e2a8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:var(--greenInk)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--hero);color:var(--heroInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+nav.site{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;padding-bottom:22px}
+nav.site .logo{height:52px;width:auto;margin-right:auto}
+nav.site a{color:var(--heroInk);text-decoration:none;opacity:.85;padding:6px 0}
+nav.site a[aria-current]{opacity:1;border-bottom:2px solid currentColor}
+.intro{display:grid;gap:18px 48px;align-items:end;margin-bottom:32px}
+@media(min-width:860px){.intro{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.intro h1{font-size:clamp(38px,5.6vw,60px)}
+.intro p{font-size:18px;margin:0}
+.year{display:grid;gap:14px}
+@media(min-width:900px){.year{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.half{border-radius:18px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column}
+.half{background:color-mix(in srgb,#000 16%,transparent)}
+.half .tag{font-size:14px;font-weight:600}
+.half h2{font-size:clamp(28px,3.2vw,38px);margin:4px 0 14px}
+.half p{margin:0 0 10px}
+.half .aside{margin:auto 0 0;border-top:1px solid color-mix(in srgb,var(--heroInk) 35%,transparent);padding-top:12px;font-size:15px}
+.big{font-family:"Space Grotesk";font-weight:700;font-size:20px;margin:0 0 6px}
+.pts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.pts li{display:flex;gap:12px;align-items:flex-start}
+.pts li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--heroInk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%2300a862' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.news{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;font-weight:600;font-size:17px}
+@media(max-width:420px){.news{grid-template-columns:minmax(0,1fr)}}
+.half .then{margin:auto 0 0;border-top:1px solid color-mix(in srgb,var(--heroInk) 35%,transparent);padding-top:12px;font-size:15px}
+.sec h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
+.sec .lead{color:var(--mute);margin:0 0 22px;max-width:40em}
+.steps{display:grid;gap:18px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.step .when{font-size:14px;color:var(--mute)}
+.step h3{font-size:24px;margin:2px 0 10px}
+.step ul{margin:0 0 12px;padding-left:20px}
+.step li{margin:4px 0}
+details{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--greenInk);min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0 10px}
+.note{background:var(--mist);border-radius:12px;padding:12px 14px;margin:8px 0}
+.next{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.next a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.next a:hover{border-color:var(--green)}
+.next b{display:block;font-family:"Space Grotesk";font-size:20px;margin-bottom:4px}
+.next span{color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .logo{height:46px;width:auto;display:block;margin-bottom:8px}
+:root[data-theme=dark] footer .logo{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer .logo{filter:invert(1)}}
+footer p{margin:4px 0}
+
+.two{display:grid;gap:14px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.panel{border-radius:18px;padding:clamp(18px,2.4vw,28px);background:color-mix(in srgb,#000 16%,transparent)}
+.panel h2{font-size:clamp(26px,3vw,34px);margin:4px 0 14px}
+.panel .tag{font-size:14px;font-weight:600}
+.no li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7.5 7.5l7 7M14.5 7.5l-7 7' fill='none' stroke='%23c0392b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.cards{display:grid;gap:18px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.card h3{font-size:22px;margin:0 0 8px}
+.card p{margin:0 0 10px}
+.card ul{margin:0 0 10px;padding-left:20px}
+.card li{margin:4px 0}
+.card .note{margin-top:auto}
+.prices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.price{border-radius:16px;padding:18px;background:color-mix(in srgb,#000 16%,transparent)}
+.price b{display:block;font-family:"Space Grotesk";font-size:clamp(32px,3.6vw,44px);letter-spacing:-.02em;white-space:nowrap;line-height:1.1}
+.price span{display:block;font-weight:600;margin-top:4px}
+.price small{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.price.main{background:var(--heroInk);color:var(--hero)}
+.pricenote{font-size:14px;opacity:.9;margin:12px 0 0}
+.faq{display:grid;gap:14px}
+@media(min-width:860px){.faq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.q h3{font-size:20px;margin:0 0 8px}
+.q p{margin:0}
+.group{margin-bottom:34px}
+.group:last-child{margin-bottom:0}
+.group > h3{font-size:15px;color:var(--greenInk);margin:0 0 12px;font-family:Inter,sans-serif;letter-spacing:0;font-weight:600}
+.links a{font-weight:600}
+</style>
+
+<div class="top band">
+  <div class="wrap">
+    <nav class="site" aria-label="Themen">
+      <img class="logo" src="img/logo-weiss.png" alt="Friedrich-Bährens-Gymnasium">
+      <a href="index.html">Start</a>
+      <a href="klasse-5.html">Klasse 5</a>
+      <a href="lernen-mit-medien.html">Lernen</a>
+      <a href="leben-mit-medien.html">Schutz</a>
+      <a href="das-ipad.html" aria-current="page">Das iPad</a>
+      <a href="eltern-fragen.html">Fragen</a>
+    </nav>
+    <div class="intro">
+      <h1>Das iPad</h1>
+      <p>Kosten, Kauf und Hilfe. Alles, was Sie zum iPad Ihres Kindes wissen müssen.</p>
+    </div>
+    <div class="prices" aria-label="Preise">
+      <div class="price main"><span>Komplettpaket</span><b>653 €</b><small>iPad 11 Zoll, 128 GB</small></div>
+      <div class="price"><span>mit 256 GB</span><b>773 €</b><small>sonst gleiches Paket</small></div>
+      <div class="price"><span>mit 512 GB</span><b>1.003 €</b><small>sonst gleiches Paket</small></div>
+      <div class="price"><span>Eigenes iPad einbinden</span><b>67 €</b><small>passendes Modell nötig</small></div>
+    </div>
+    <p class="pricenote">Im Paket: iPad 11 Zoll, Tastaturhülle, Apple Pencil und Verwaltungslizenz. Preise Stand November 2026, sie können sich jedes Jahr ändern.</p>
+  </div>
+</div>
+
+<main>
+  <section class="band sec">
+    <div class="wrap">
+      <h2>Warum ein iPad?</h2>
+      <p class="lead">Ein Gerät für alle, das im Unterricht zuverlässig funktioniert.</p>
+      <div class="cards">
+        <article class="card"><h3>Für den Schulalltag gemacht</h3><ul><li>Leicht und einfach zu bedienen.</li><li>Der Akku hält einen ganzen Schultag.</li><li>Alle Microsoft-365-Programme laufen darauf.</li><li>Kabellos auf den Beamer im Klassenraum.</li></ul></article>
+        <article class="card"><h3>Die Schule kümmert sich</h3><ul><li>Apps und Updates kommen zentral über die Geräteverwaltung.</li><li>Sie müssen zu Hause nichts einrichten.</li><li>Im Unterricht und in Prüfungen ist das iPad sicher eingestellt.</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" style="padding-top:0">
+    <div class="wrap">
+      <h2>Kauf und Hilfe</h2>
+      <p class="lead">So kommt das iPad zu Ihrem Kind, und so geht es weiter, wenn etwas passiert.</p>
+      <div class="cards">
+        <article class="card"><h3>Sammelbestellung nach dem Elternabend</h3><p>Bestellt wird über den Webshop der Sammelbestellung. Zugangsdaten und Bestellzeitraum erhalten Sie am Elternabend in Klasse 5. Geliefert wird an Ihre Adresse.</p></article>
+        <article class="card"><h3>Versicherung und Leihgerät</h3><p>Eine Versicherung können Sie beim Kauf optional abschließen. Geht das iPad kaputt, leiht die Schule Ihrem Kind für eine begrenzte Zeit ein Gerät aus. Alle Schuldateien sind in OneDrive gesichert.</p></article>
+        <article class="card"><h3>Eigenes iPad nutzen</h3><p>Sie haben schon ein iPad? Wenn es ein von der Schule vorgesehenes Modell ist, wird es in die Geräteverwaltung eingebunden. Das kostet einmalig 67 €.</p></article>
+        <article class="card"><h3>Der Förderverein hilft</h3><p>Für Familien, denen der Kauf schwerfällt, gibt der Förderverein jedes Jahr Teil- oder Vollfinanzierungen. Sprechen Sie uns vertraulich an.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" style="background:var(--mist)">
+    <div class="wrap">
+      <h2>Weiterlesen</h2>
+      <p class="lead">Die anderen Themen am Infostand.</p>
+      <div class="next">
+        <a href="klasse-5.html"><b>Der Start in Klasse 5</b><span>Ankommen, Elternabend und Einführungstag</span></a>
+        <a href="lernen-mit-medien.html"><b>Lernen mit Medien</b><span>Teams, OneNote, Outlook und OneDrive im Schulalltag</span></a>
+        <a href="leben-mit-medien.html"><b>Leben mit Medien</b><span>Schutz, Datenschutz und was die Schule nicht sieht</span></a>
+        <a href="eltern-fragen.html"><b>Eltern fragen</b><span>Die häufigsten Fragen, kurz beantwortet</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Friedrich-Bährens-Gymnasium">
+    <p><b>Friedrich-Bährens-Gymnasium Schwerte</b> · <a href="https://www.fbg.schwerte.de">www.fbg.schwerte.de</a></p>
+    <p>Vorschau, Stand 30. November 2026. Impressum und Datenschutz folgen.</p>
+  </div>
+</footer>
+
+</html>
