@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 html{-webkit-text-size-adjust:100%}
-/* Elterninfo Kosten: grünes Band mit vier Preiskarten, darunter Karten zu Gründen, Kauf und Hilfe; Space Grotesk + Inter */
+/* Elterninfo Warum iPad: grünes Band mit zwei Tafeln (ein System für die ganze Schule / gut für den Unterricht), darunter Gründe als Karten, dann Kauf und Hilfe ohne Preise; Space Grotesk + Inter */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b120e);--ink:light-dark(#0b0b10,#eef3f0);--mute:light-dark(#4a5250,#a9b5af);--green:#00a862;--greenInk:light-dark(#006b3f,#4fd396);--mist:light-dark(#eafaf2,#10231a);--line:light-dark(#d5e3dc,#25372e);--card:light-dark(#ffffff,#121c17);--hero:light-dark(#00a862,#07130d);--heroInk:light-dark(#ffffff,#eafaf2);--paper:light-dark(#ffd95e,#e8c24a);--paperInk:light-dark(#5c4a00,#f0e2a8)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -81,13 +81,6 @@ footer p{margin:4px 0}
 .card ul{margin:0 0 10px;padding-left:20px}
 .card li{margin:4px 0}
 .card .note{margin-top:auto}
-.prices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
-.price{border-radius:16px;padding:18px;background:color-mix(in srgb,#000 16%,transparent)}
-.price b{display:block;font-family:"Space Grotesk";font-size:clamp(32px,3.6vw,44px);letter-spacing:-.02em;white-space:nowrap;line-height:1.1}
-.price span{display:block;font-weight:600;margin-top:4px}
-.price small{display:block;font-size:14px;opacity:.85;margin-top:2px}
-.price.main{background:var(--heroInk);color:var(--hero)}
-.pricenote{font-size:14px;opacity:.9;margin:12px 0 0}
 .faq{display:grid;gap:14px}
 @media(min-width:860px){.faq{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
@@ -112,26 +105,54 @@ footer p{margin:4px 0}
     </nav>
     <div class="intro">
       <h1>Das iPad</h1>
-      <p>Kosten, Kauf und Hilfe. Alles, was Sie zum iPad Ihres Kindes wissen müssen.</p>
+      <p>Warum wir am FBG auf das iPad setzen und nicht auf ein anderes System. Und wie Ihr Kind zu seinem Gerät kommt.</p>
     </div>
-    <div class="prices" aria-label="Preise">
-      <div class="price main"><span>Komplettpaket</span><b>653 €</b><small>iPad 11 Zoll, 128 GB</small></div>
-      <div class="price"><span>mit 256 GB</span><b>773 €</b><small>sonst gleiches Paket</small></div>
-      <div class="price"><span>mit 512 GB</span><b>1.003 €</b><small>sonst gleiches Paket</small></div>
-      <div class="price"><span>Eigenes iPad einbinden</span><b>67 €</b><small>passendes Modell nötig</small></div>
+    <div class="two">
+      <section class="panel" aria-label="Ein System für die ganze Schule">
+        <span class="tag">Seit 2020 erprobt</span>
+        <h2>Ein System für die ganze Schule</h2>
+        <ul class="pts">
+          <li>Alle Lehrkräfte arbeiten seit 2020 mit einem Dienst-iPad.</li>
+          <li>Seit 2021 lernt jeder Jahrgang ab Klasse 5 mit eigenem iPad.</li>
+          <li>Jeder Klassenraum hat Beamer und Apple TV für das iPad.</li>
+        </ul>
+      </section>
+      <section class="panel" aria-label="Gut für den Unterricht">
+        <span class="tag">Im Unterricht</span>
+        <h2>Ein Gerät, das einfach funktioniert</h2>
+        <ul class="pts">
+          <li>Leicht, einfach zu bedienen, Akku für den ganzen Schultag.</li>
+          <li>Schreiben und Zeichnen mit dem Stift wie im Heft.</li>
+          <li>Sicher eingestellt im Unterricht und in Prüfungen.</li>
+        </ul>
+      </section>
     </div>
-    <p class="pricenote">Im Paket: iPad 11 Zoll, Tastaturhülle, Apple Pencil und Verwaltungslizenz. Preise Stand November 2026, sie können sich jedes Jahr ändern.</p>
   </div>
 </div>
 
 <main>
   <section class="band sec">
     <div class="wrap">
-      <h2>Warum ein iPad?</h2>
-      <p class="lead">Ein Gerät für alle, das im Unterricht zuverlässig funktioniert.</p>
+      <h2>Warum überhaupt ein Tablet?</h2>
+      <p class="lead">Der Medienkompetenzrahmen NRW verändert den Unterricht in allen Fächern. Dafür braucht jedes Kind ein eigenes digitales Gerät.</p>
       <div class="cards">
-        <article class="card"><h3>Für den Schulalltag gemacht</h3><ul><li>Leicht und einfach zu bedienen.</li><li>Der Akku hält einen ganzen Schultag.</li><li>Alle Microsoft-365-Programme laufen darauf.</li><li>Kabellos auf den Beamer im Klassenraum.</li></ul></article>
-        <article class="card"><h3>Die Schule kümmert sich</h3><ul><li>Apps und Updates kommen zentral über die Geräteverwaltung.</li><li>Sie müssen zu Hause nichts einrichten.</li><li>Im Unterricht und in Prüfungen ist das iPad sicher eingestellt.</li></ul></article>
+        <article class="card"><h3>Medienkompetenz für alle</h3><p>Digitale Medien gezielt nutzen, verstehen und hinterfragen: Das ist heute Teil der Lehrpläne. Mit einem eigenen Gerät lernt Ihr Kind das im ganz normalen Fachunterricht.</p></article>
+        <article class="card"><h3>Präsentieren und Zusammenarbeiten</h3><p>Ihr Kind übt, Ergebnisse zu präsentieren und gemeinsam an Dokumenten zu arbeiten. Das bereitet auch auf neue Prüfungsformate im Abitur vor, etwa Präsentationsprüfungen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" style="padding-top:0">
+    <div class="wrap">
+      <h2>Warum gerade das iPad?</h2>
+      <p class="lead">Diese Gründe haben uns überzeugt, und sie haben sich seit 2021 im Schulalltag bewährt.</p>
+      <div class="cards">
+        <article class="card"><h3>Einfach und leicht</h3><p>Das iPad ist sehr intuitiv zu bedienen, auch für Kinder ohne Vorkenntnisse. Es ist leicht und der Akku hält auch bei häufiger Nutzung mindestens einen Schultag.</p></article>
+        <article class="card"><h3>Schreiben mit dem Stift</h3><p>Mit dem Stift schreibt und zeichnet Ihr Kind direkt im digitalen Heft in OneNote, ganz ähnlich wie auf Papier. Tafelbilder, Skizzen und Rechnungen bleiben in der eigenen Handschrift.</p></article>
+        <article class="card"><h3>Passt zu jedem Klassenraum</h3><p>In jedem Raum stehen Beamer, Apple TV und Lautsprecher. Lehrkräfte und Schüler:innen zeigen ihre Ergebnisse kabellos vom iPad, ohne Kabel und ohne Umstecken.</p></article>
+        <article class="card"><h3>Die Schule kümmert sich</h3><p>Alle iPads sind in die Geräteverwaltung der Schule eingebunden. Apps und Updates kommen zentral auf das Gerät, Sie müssen zu Hause nichts einrichten. Die komplette Microsoft-365-Umgebung läuft auf dem iPad.</p></article>
+        <article class="card"><h3>Sicher im Unterricht und in Prüfungen</h3><p>Die Lehrkraft kann die iPads im Unterricht einsehen und bei Bedarf auf einzelne Apps beschränken. So ist auch der Einsatz in Klassenarbeiten möglich: ab Klasse 7 mit der Taschenrechner-App, ab Klasse 10 mit der CAS-App von TI bis zum Abitur.</p></article>
+        <article class="card"><h3>Alle arbeiten mit demselben Gerät</h3><p>Weil Lehrkräfte und Schüler:innen dasselbe System nutzen, funktionieren Erklärungen und Hilfe für alle gleich. Ältere Schüler:innen unterstützen die Jüngeren schon am Einführungstag.</p></article>
       </div>
     </div>
   </section>
@@ -139,11 +160,11 @@ footer p{margin:4px 0}
   <section class="band sec" style="padding-top:0">
     <div class="wrap">
       <h2>Kauf und Hilfe</h2>
-      <p class="lead">So kommt das iPad zu Ihrem Kind, und so geht es weiter, wenn etwas passiert.</p>
+      <p class="lead">Zum iPad gehören Tastaturhülle, Stift und die Lizenz für die Geräteverwaltung. Modelle und Kosten stellen wir am Elternabend in Klasse 5 vor.</p>
       <div class="cards">
-        <article class="card"><h3>Sammelbestellung nach dem Elternabend</h3><p>Bestellt wird über den Webshop der Sammelbestellung. Zugangsdaten und Bestellzeitraum erhalten Sie am Elternabend in Klasse 5. Geliefert wird an Ihre Adresse.</p></article>
+        <article class="card"><h3>Sammelbestellung nach dem Elternabend</h3><p>Bestellt wird über die Sammelbestellung der Schule. Alle Infos, Zugangsdaten und den Bestellzeitraum erhalten Sie am Elternabend. Geliefert wird an Ihre Adresse.</p></article>
         <article class="card"><h3>Versicherung und Leihgerät</h3><p>Eine Versicherung können Sie beim Kauf optional abschließen. Geht das iPad kaputt, leiht die Schule Ihrem Kind für eine begrenzte Zeit ein Gerät aus. Alle Schuldateien sind in OneDrive gesichert.</p></article>
-        <article class="card"><h3>Eigenes iPad nutzen</h3><p>Sie haben schon ein iPad? Wenn es ein von der Schule vorgesehenes Modell ist, wird es in die Geräteverwaltung eingebunden. Das kostet einmalig 67 €.</p></article>
+        <article class="card"><h3>Eigenes iPad nutzen</h3><p>Sie haben schon ein iPad? Wenn es ein von der Schule vorgesehenes Modell ist, kann es in die Geräteverwaltung eingebunden werden.</p></article>
         <article class="card"><h3>Der Förderverein hilft</h3><p>Für Familien, denen der Kauf schwerfällt, gibt der Förderverein jedes Jahr Teil- oder Vollfinanzierungen. Sprechen Sie uns vertraulich an.</p></article>
       </div>
     </div>
