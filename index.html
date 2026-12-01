@@ -63,7 +63,12 @@ nav.site a[aria-current]{opacity:1;border-bottom:2px solid currentColor}
 .topics{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:700px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic:first-child{grid-column:1/-1}}
 @media(min-width:1000px){.topics{grid-template-columns:repeat(6,minmax(0,1fr))}.topic:first-child,.topic:nth-child(2){grid-column:span 3}.topic{grid-column:span 2}}
-.topic{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .15s}
+/* Themenfarben */
+.t-blue{--hero:light-dark(#1d5bd6,#0a1530);--greenInk:light-dark(#1d5bd6,#8fb0f5);--mist:light-dark(#e4ecfb,#0f1a33);--green:#1d5bd6}
+.t-green{--hero:light-dark(#0f8a5f,#07130d);--greenInk:light-dark(#0b6e4b,#4fd396);--mist:light-dark(#e0f2ea,#10231a);--green:#0f8a5f}
+.t-orange{--hero:light-dark(#c9500f,#1f0f06);--greenInk:light-dark(#a8420a,#f5a57a);--mist:light-dark(#fcebe1,#2a160b);--green:#d9571a}
+.t-navy{--hero:light-dark(#16233b,#0b111d);--greenInk:light-dark(#16233b,#a9b8d6);--mist:light-dark(#e9edf3,#151c2a);--green:#16233b}
+.topic{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;border-top:5px solid var(--green)!important;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .15s}
 .topic:hover,.topic:focus{border-color:var(--green)}
 .topic .ico{width:52px;height:52px;border-radius:14px;background:var(--mist);display:grid;place-items:center}
 .topic .ico svg{width:28px;height:28px;stroke:var(--greenInk);fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
@@ -142,23 +147,23 @@ footer p{margin:4px 0}
       <h2>Was möchten Sie wissen?</h2>
       <p class="lead">Jedes Thema hat eine eigene Seite. Am Infostand führt Sie der QR-Code am Plakat direkt dorthin.</p>
       <div class="topics">
-        <a class="topic" href="klasse-5.html">
+        <a class="topic t-orange" href="klasse-5.html">
           <span class="ico"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3v6M22 3v6M10 18h4M18 18h4M10 23h4"/></svg></span>
           <div><h3>Der Start in Klasse 5</h3><p>Elternabend, Bestellung, Einführungstag und die ersten Wochen.</p><span>Zum Ablauf</span></div>
         </a>
-        <a class="topic" href="lernen-mit-medien.html">
+        <a class="topic t-blue" href="lernen-mit-medien.html">
           <span class="ico"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="26" rx="3"/><path d="M11 4v26M15 11h8M15 17h8"/></svg></span>
           <div><h3>Lernen mit Medien</h3><p>Beispiele aus dem Unterricht und die Werkzeuge dahinter.</p><span>Zum Lernen mit dem iPad</span></div>
         </a>
-        <a class="topic" href="leben-mit-medien.html">
+        <a class="topic t-green" href="leben-mit-medien.html">
           <span class="ico"><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 6-7"/></svg></span>
           <div><h3>Leben mit Medien</h3><p>Schutz, Jugendschutzfilter und was die Schule nicht sieht.</p><span>Zu Schutz und Datenschutz</span></div>
         </a>
-        <a class="topic" href="das-ipad.html">
+        <a class="topic t-orange" href="das-ipad.html">
           <span class="ico"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M14 25h4"/></svg></span>
           <div><h3>Das iPad</h3><p>Warum wir auf das iPad setzen, Kauf, Leihgerät und Unterstützung.</p><span>Zum iPad</span></div>
         </a>
-        <a class="topic" href="eltern-fragen.html">
+        <a class="topic t-navy" href="eltern-fragen.html">
           <span class="ico"><svg viewBox="0 0 32 32"><path d="M4 6h24v16H14l-7 6v-6H4z"/><path d="M13 11a3 3 0 1 1 4 3c-1 .5-1 1-1 2M16 19v.5"/></svg></span>
           <div><h3>Eltern fragen</h3><p>Die häufigsten Fragen, kurz beantwortet.</p><span>Zu den Fragen</span></div>
         </a>

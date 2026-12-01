@@ -11,6 +11,8 @@
 html{-webkit-text-size-adjust:100%}
 /* Elterninfo Warum iPad: grünes Band mit zwei Tafeln (ein System für die ganze Schule / gut für den Unterricht), darunter Gründe als Karten, dann Kauf und Hilfe ohne Preise; Space Grotesk + Inter */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b120e);--ink:light-dark(#0b0b10,#eef3f0);--mute:light-dark(#4a5250,#a9b5af);--green:#00a862;--greenInk:light-dark(#006b3f,#4fd396);--mist:light-dark(#eafaf2,#10231a);--line:light-dark(#d5e3dc,#25372e);--card:light-dark(#ffffff,#121c17);--hero:light-dark(#00a862,#07130d);--heroInk:light-dark(#ffffff,#eafaf2);--paper:light-dark(#ffd95e,#e8c24a);--paperInk:light-dark(#5c4a00,#f0e2a8)}
+/* Themenfarbe wie auf dem Plakat: orange */
+:root{--hero:light-dark(#c9500f,#1f0f06);--greenInk:light-dark(#a8420a,#f5a57a);--mist:light-dark(#fcebe1,#2a160b);--green:#d9571a}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,7 +41,7 @@ nav.site a[aria-current]{opacity:1;border-bottom:2px solid currentColor}
 .big{font-family:"Space Grotesk";font-weight:700;font-size:20px;margin:0 0 6px}
 .pts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
 .pts li{display:flex;gap:12px;align-items:flex-start}
-.pts li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--heroInk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%2300a862' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.pts li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--heroInk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23c9500f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .news{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;font-weight:600;font-size:17px}
 @media(max-width:420px){.news{grid-template-columns:minmax(0,1fr)}}
 .half .then{margin:auto 0 0;border-top:1px solid color-mix(in srgb,var(--heroInk) 35%,transparent);padding-top:12px;font-size:15px}
