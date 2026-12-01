@@ -59,7 +59,7 @@ details p{margin:6px 0 10px}
 .note{background:var(--mist);border-radius:12px;padding:12px 14px;margin:8px 0}
 .sec h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
 .sec .intro{color:var(--mute);margin:0 0 22px;max-width:40em}
-.more{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.more{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .more div{background:var(--mist);border-radius:14px;padding:18px}
 .more h3{font-size:19px;margin-bottom:6px}
 .more p{margin:0;font-size:15px}
@@ -86,13 +86,13 @@ footer p{margin:4px 0}
     <div class="hero">
       <div>
         <h1>Lernen mit Medien</h1>
-        <p class="lead">Was Ihr Kind am FBG mit dem iPad macht: vier Werkzeuge aus Microsoft 365, die im Schulalltag ständig vorkommen.</p>
+        <p class="lead">Was Ihr Kind im Unterricht vom iPad hat, und welche Werkzeuge dahinterstehen.</p>
         <ul class="facts">
-          <li>Ein eigenes Schulkonto mit Office auf bis zu 5 Geräten, kostenlos bis zum Ende der Schulzeit</li>
-          <li>Ein Team pro Fach: Aufgaben, Material und Vertretungsaufgaben an einem Ort</li>
-          <li>OneNote als digitales Heft, Papierhefte bleiben trotzdem</li>
-          <li>Schulpost kommt per Outlook: bitte richten Sie das Postfach Ihres Kindes auch bei sich ein</li>
-          <li>1 TB Cloudspeicher: nichts geht verloren, gemeinsames Arbeiten auch von zu Hause</li>
+          <li>Schwierige Inhalte werden sichtbar: mit Simulationen, Animationen und digitalen Experimenten</li>
+          <li>Üben im eigenen Tempo, mit Hilfen und sofortiger Lösungskontrolle</li>
+          <li>Das digitale Heft: Tafelbild, Arbeitsblätter und Notizen immer dabei</li>
+          <li>Rückmeldung der Lehrkraft direkt im Heft</li>
+          <li>Gemeinsam an Projekten arbeiten, auch von zu Hause</li>
         </ul>
       </div>
       <div class="pad">
@@ -141,12 +141,27 @@ footer p{margin:4px 0}
 <main>
   <section class="band sec">
     <div class="wrap">
-      <h2>Die vier Werkzeuge</h2>
-      <p class="intro">Das Wichtigste steht vorne. Unter „Mehr dazu“ finden Sie die Einzelheiten.</p>
+      <h2>So lernt Ihr Kind mit dem iPad</h2>
+      <p class="intro">Beispiele aus dem Unterricht am FBG.</p>
+      <div class="more">
+        <div><h3>Anschaulich verstehen</h3><p>In Mathe zeigt GeoGebra Zusammenhänge aus Geometrie, Analysis und Stochastik. In den Naturwissenschaften helfen Simulationen und digitale Experimente.</p></div>
+        <div><h3>Im eigenen Tempo üben</h3><p>Interaktive Bücher und Lern-Apps bieten Aufgaben mit Hilfen und Lösungskontrolle. Jedes Kind übt so lange, wie es braucht.</p></div>
+        <div><h3>Sprachen hören</h3><p>Im Sprachenunterricht arbeitet Ihr Kind mit echten Hörtexten in der Zielsprache.</p></div>
+        <div><h3>Digitale Schulbücher</h3><p>Ab Klasse 6 in Deutsch, Englisch und Mathe, mit Zusatzmaterial direkt im Buch. Der Ranzen wird leichter.</p></div>
+        <div><h3>Präsentieren üben</h3><p>In jedem Raum stehen Beamer und Apple TV. Ihr Kind zeigt seine Ergebnisse kabellos vom iPad und übt so das Präsentieren, bis hin zu Präsentationsprüfungen im Abitur.</p></div>
+        <div><h3>Sicher in Prüfungen</h3><p>Ab Klasse 7 eine Taschenrechner-App, ab Klasse 10 die CAS-App von TI. Mit sicherem Prüfungsmodus bis zum Abitur.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" style="padding-top:0">
+    <div class="wrap">
+      <h2>Die Werkzeuge dahinter</h2>
+      <p class="intro">Vier Programme aus Microsoft 365 machen das möglich. Unter „Mehr dazu“ finden Sie die Einzelheiten.</p>
       <div class="tools">
         <article class="tool" id="teams">
           <header><span class="ico" style="background:#5b5fc7"><svg viewBox="0 0 64 48" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M2 4h40v26H18l-10 9v-9H2z"/><path d="M48 14h12v22h-6v8l-9-8H30"/></svg></span><h2>Teams</h2></header>
-          <p class="sum">Der digitale Klassenraum für jedes Fach.</p>
+          <p class="sum">Alles für ein Fach an einem Ort, auch wenn Unterricht ausfällt.</p>
           <ul>
             <li>Ein Team pro Fach und Jahrgang: bei zehn Fächern sind es zehn Teams.</li>
             <li>Die Lehrkräfte teilen hier Aufgaben, Material und Hinweise.</li>
@@ -158,11 +173,11 @@ footer p{margin:4px 0}
         </article>
         <article class="tool" id="onenote">
           <header><span class="ico" style="background:#7b3fb0"><svg viewBox="0 0 44 50" fill="none" stroke="#fff" stroke-width="4.5"><rect x="2" y="2" width="38" height="46" rx="4"/><path d="M12 2v46M18 16h14M18 26h14"/></svg></span><h2>OneNote</h2></header>
-          <p class="sum">Das digitale Heft, Seite für Seite wie im Fach.</p>
+          <p class="sum">Ein Heft, das nie verloren geht und in dem die Lehrkraft Rückmeldung gibt.</p>
           <ul>
-            <li>Zu jedem Team gehört ein Kursheft.</li>
-            <li>Im Bereich der Lehrkraft steht meist das Tafelbild der Stunde.</li>
-            <li>Im eigenen Bereich schreibt Ihr Kind wie in einem Heft.</li>
+            <li>Das Tafelbild der Stunde ist jederzeit nachlesbar.</li>
+            <li>Ihr Kind schreibt mit dem Stift im eigenen Bereich wie in einem Heft.</li>
+            <li>Die Lehrkraft sieht die Seiten und kommentiert sie direkt.</li>
           </ul>
           <details><summary>Mehr dazu</summary>
             <p>Die Lehrkraft kann Arbeitsblätter für eine Unterrichtseinheit direkt in die Hefte der Klasse verteilen. Sie kann die Seiten jederzeit ansehen und kommentieren, ohne Hefte einzusammeln. Das Tafelbild bleibt nachlesbar, auch nach einer Krankheit.</p>
@@ -184,30 +199,17 @@ footer p{margin:4px 0}
         </article>
         <article class="tool" id="onedrive">
           <header><span class="ico" style="background:#00a862"><svg viewBox="0 0 66 40" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"><path d="M14 36h38a10 10 0 0 0 0-20 16 16 0 0 0-30-4 12 12 0 0 0-8 24z"/></svg></span><h2>OneDrive</h2></header>
-          <p class="sum">1 TB Speicher in der Cloud, damit nichts verloren geht.</p>
+          <p class="sum">Gemeinsam an Projekten arbeiten, und nichts geht verloren.</p>
           <ul>
-            <li>Hefte, Texte und Präsentationen liegen sicher in der Cloud.</li>
-            <li>Neues iPad? Anmelden und direkt weiterarbeiten.</li>
             <li>Mehrere Kinder arbeiten gleichzeitig an einem Dokument.</li>
+            <li>1 TB Speicher: Hefte, Texte und Präsentationen liegen sicher in der Cloud.</li>
+            <li>Neues iPad? Anmelden und direkt weiterarbeiten.</li>
           </ul>
           <details><summary>Mehr dazu</summary>
             <p>Weil alles in der Cloud liegt, können Schülerinnen und Schüler zum Beispiel gemeinsam eine Präsentation zu einem Thema erstellen. Das klappt auch von zu Hause, ohne Treffen und ohne Dateien hin- und herzuschicken.</p>
             <p>Das Schulkonto mit Word, PowerPoint, Excel, OneNote, Teams und Outlook gilt für bis zu fünf Geräte, also auch für einen PC oder Mac zu Hause, und kostet Sie nichts extra.</p>
           </details>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band sec" style="padding-top:0">
-    <div class="wrap">
-      <h2>Und außerdem im Unterricht</h2>
-      <p class="intro">Was Ihr Kind sonst noch im Schulalltag erlebt.</p>
-      <div class="more">
-        <div><h3>Digitale Schulbücher</h3><p>Ab Klasse 6 in Deutsch, Englisch und Mathe. Der Ranzen wird leichter.</p></div>
-        <div><h3>Jeder Raum ist ausgestattet</h3><p>Beamer, Apple TV und Lautsprecher. Präsentieren kabellos vom iPad. Die Tafel bleibt.</p></div>
-        <div><h3>Lernen, das man sieht</h3><p>GeoGebra in Mathe, Hörtexte in den Sprachen, Simulationen und digitale Experimente.</p></div>
-        <div><h3>Sicher in Prüfungen</h3><p>Ab Klasse 7 eine Taschenrechner-App, ab Klasse 10 die CAS-App von TI. Mit sicherem Prüfungsmodus bis zum Abitur.</p></div>
       </div>
     </div>
   </section>
